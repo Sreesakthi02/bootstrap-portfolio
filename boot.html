@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sree Sakthi B | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+  <style>
+    /* ===== RESET & BASE ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; text-decoration: none; border: none; outline: none; scroll-behavior: smooth; }
+    :root {
+      --bg-color: #1f242d;
+      --second-bg-color: #323946;
+      --text-color: #fff;
+      --main-color: #0ef;
+    }
+    html { font-size: 62.5%; overflow-x: hidden; }
+    body { background: var(--bg-color); color: var(--text-color); font-family: 'Poppins', sans-serif; }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: fixed; top: 0; left: 0; width: 100%;
+      padding: 2rem 9%; background: var(--bg-color);
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 100; border-bottom: .1rem solid rgba(0,238,255,.1);
+    }
+    .logo { font-size: 2.5rem; color: var(--text-color); font-weight: 600; cursor: pointer; transition: .3s; }
+    .logo:hover, .logo span { color: var(--main-color); }
+    .navbar a { font-size: 1.7rem; color: var(--text-color); margin-left: 4rem; transition: .3s; }
+    .navbar a:hover, .navbar a.active { color: var(--main-color); }
+    #menu-icon { font-size: 3.6rem; color: var(--text-color); display: none; cursor: pointer; }
+
+    /* ===== SECTIONS ===== */
+    section { min-height: 100vh; padding: 10rem 9% 2rem; }
+
+    /* ===== HOME ===== */
+    .home {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .home-content h3 { font-size: 3.2rem; font-weight: 700; }
+    .home-content h3:nth-of-type(2) { margin-bottom: 2rem; }
+    span { color: var(--main-color); }
+    .home-content h1 { font-size: 5.6rem; font-weight: 700; line-height: 1.3; }
+    .home-content p { font-size: 1.6rem; max-width: 55rem; margin-bottom: 3rem; line-height: 1.8; }
+    .social-media { display: flex; gap: 1.5rem; margin-bottom: 3rem; }
+    .social-media a {
+      display: inline-flex; justify-content: center; align-items: center;
+      width: 4.5rem; height: 4.5rem; background: transparent;
+      border: .2rem solid var(--main-color); border-radius: 50%;
+      font-size: 2rem; color: var(--main-color); transition: .5s;
+    }
+    .social-media a:hover { background: var(--main-color); color: var(--bg-color); box-shadow: 0 0 1rem var(--main-color); }
+    .btn {
+      display: inline-block; padding: 1.2rem 2.8rem;
+      background: var(--main-color); border-radius: 4rem; box-shadow: 0 0 1rem var(--main-color);
+      font-size: 1.6rem; color: var(--bg-color); letter-spacing: .1rem; font-weight: 600; transition: .5s;
+    }
+    .btn:hover { box-shadow: none; }
+    .home-img img {
+      width: 35vw; max-width: 40rem; border-radius: 50%;
+      border: .4rem solid var(--main-color);
+      box-shadow: 0 0 2.5rem var(--main-color);
+      animation: floatImage 4s ease-in-out infinite;
+    }
+    @keyframes floatImage { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2.4rem); } }
+
+    /* ===== ABOUT ===== */
+    .about {
+      display: flex; justify-content: center; align-items: center; gap: 5rem;
+      background: var(--second-bg-color);
+    }
+    .about-img img {
+      width: 35vw; max-width: 35rem; border-radius: 50%;
+      border: .4rem solid var(--main-color);
+      box-shadow: 0 0 2.5rem var(--main-color);
+    }
+    .about-content h2 { font-size: 4.5rem; line-height: 1.2; margin-bottom: 1rem; }
+    .about-content h3 { font-size: 2.6rem; color: var(--main-color); margin-bottom: 2rem; }
+    .about-content p { font-size: 1.6rem; line-height: 1.8; margin-bottom: 3rem; max-width: 50rem; }
+
+    /* ===== HEADING ===== */
+    .heading { text-align: center; font-size: 4.5rem; margin-bottom: 3rem; }
+
+    /* ===== PORTFOLIO ===== */
+    .portfolio { background: var(--bg-color); }
+    .portfolio-container {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem;
+      margin-top: 2rem;
+    }
+    .portfolio-box {
+      position: relative; border-radius: 2rem; overflow: hidden;
+      border: .2rem solid var(--main-color); cursor: pointer;
+    }
+    .portfolio-box img { width: 100%; height: 22rem; object-fit: cover; display: block; transition: .5s ease; }
+    .portfolio-layer {
+      position: absolute; bottom: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(rgba(0,0,0,.1), var(--main-color));
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 0 4rem;
+      transform: translateY(100%); transition: .5s ease;
+    }
+    .portfolio-box:hover img { transform: scale(1.1); }
+    .portfolio-box:hover .portfolio-layer { transform: translateY(0); }
+    .portfolio-layer h4 { font-size: 2rem; color: var(--bg-color); margin-bottom: 1rem; }
+    .portfolio-layer p { font-size: 1.4rem; color: var(--bg-color); margin-bottom: 1.5rem; }
+    .portfolio-layer a {
+      display: inline-flex; justify-content: center; align-items: center;
+      width: 5rem; height: 5rem; background: var(--text-color); border-radius: 50%;
+      font-size: 2rem; color: var(--second-bg-color);
+    }
+
+    /* ===== SKILLS ===== */
+    .thiramai { background: var(--second-bg-color); min-height: auto; padding: 8rem 9%; }
+    .section-title { text-align: center; margin-bottom: 5rem; }
+    .section-title h2 { font-size: 4.5rem; margin-bottom: 1rem; }
+    .section-title h2 span { color: var(--main-color); }
+    .section-title p { font-size: 1.6rem; color: rgba(255,255,255,.7); }
+    .skills-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+    .skill-category {
+      background: var(--bg-color); border-radius: 2rem; padding: 3rem;
+      border: .1rem solid rgba(0,238,255,.2); transition: .3s;
+    }
+    .skill-category:hover { border-color: var(--main-color); box-shadow: 0 0 1.5rem rgba(0,238,255,.2); }
+    .skill-category h3 { font-size: 2rem; color: var(--main-color); margin-bottom: 2.5rem; display: flex; align-items: center; gap: 1rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .skill-item { display: flex; flex-direction: column; align-items: center; gap: .8rem; padding: 1.5rem; background: var(--second-bg-color); border-radius: 1rem; transition: .3s; }
+    .skill-item:hover { transform: translateY(-.5rem); box-shadow: 0 0 1rem rgba(0,238,255,.3); }
+    .skill-icon { font-size: 3rem; color: var(--main-color); }
+    .skill-name { font-size: 1.4rem; font-weight: 500; text-align: center; }
+
+    /* ===== CONTACT ===== */
+    .contact { background: var(--bg-color); }
+    .contact form { max-width: 70rem; margin: 0 auto; text-align: center; }
+    .input-box { display: flex; justify-content: space-between; flex-wrap: wrap; }
+    .input-box input, .contact form textarea {
+      width: 100%; padding: 1.5rem; font-size: 1.6rem; color: var(--text-color);
+      background: var(--second-bg-color); border-radius: .8rem; margin: .7rem 0;
+      font-family: 'Poppins', sans-serif;
+    }
+    .input-box input { width: 49%; }
+    .contact form textarea { resize: none; height: 15rem; }
+    .contact form h1 { font-size: 2rem; text-align: left; margin: 1.5rem 0 .5rem; }
+    .contact form .btn { margin-top: 2rem; cursor: pointer; font-family: 'Poppins', sans-serif; border: none; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; padding: 2rem 9%; background: var(--second-bg-color);
+    }
+    .footer-text p { font-size: 1.6rem; }
+    .footer-iconTap a {
+      display: inline-flex; justify-content: center; align-items: center;
+      width: 4.5rem; height: 4.5rem; background: var(--main-color); border-radius: .8rem;
+      transition: .5s; font-size: 2.4rem; color: var(--second-bg-color);
+    }
+    .footer-iconTap a:hover { box-shadow: 0 0 1rem var(--main-color); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 991px) {
+      html { font-size: 55%; }
+      .header { padding: 2rem 4%; }
+      section { padding: 10rem 4% 2rem; }
+    }
+    @media (max-width: 768px) {
+      #menu-icon { display: block; }
+      .navbar {
+        position: absolute; top: 100%; right: 0; width: 100%;
+        padding: 1rem 4%; background: var(--bg-color);
+        border-top: .1rem solid rgba(0,238,255,.2);
+        display: none; flex-direction: column;
+      }
+      .navbar.active { display: flex; }
+      .navbar a { display: block; font-size: 2rem; margin: 1.5rem 0; }
+      .home { flex-direction: column-reverse; text-align: center; gap: 3rem; }
+      .home-content p { margin: 0 auto 3rem; }
+      .social-media { justify-content: center; }
+      .home-img img { width: 70vw; }
+      .about { flex-direction: column; text-align: center; }
+      .about-img img { width: 70vw; }
+      .portfolio-container { grid-template-columns: repeat(2, 1fr); }
+      .skills-container { grid-template-columns: 1fr; }
+      .input-box input { width: 100%; }
+    }
+    @media (max-width: 450px) {
+      html { font-size: 50%; }
+      .portfolio-container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <a href="#" class="logo">Portfolio</a>
+    <i class="bx bx-menu" id="menu-icon"></i>
+    <nav class="navbar">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#portfolio">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ===== HOME ===== -->
+  <section class="home" id="home">
+    <div class="home-content">
+      <h3>Hello, It's Me</h3>
+      <h1>Sree Sakthi B</h1>
+      <h3>And I'm a <span class="multiple-text"></span></h3>
+      <p>
+        I am an AI & Data Science undergraduate passionate about Generative AI,
+        NLP, and agentic systems. My portfolio showcases projects in WebGIS,
+        smart traffic control, and AI-powered job matching. I thrive on building
+        intelligent, data-driven solutions and am actively seeking internship and
+        fresher opportunities in AI/ML and GenAI development. Let's build something impactful together.
+      </p>
+      <div class="social-media">
+        <a href="https://wa.me/918300317040" target="_blank"><i class="bx bxl-whatsapp"></i></a>
+        <a href="https://github.com/sreesakthibalaji" target="_blank"><i class="bx bxl-github"></i></a>
+        <a href="https://www.linkedin.com/in/sreesakthibalaji" target="_blank"><i class="bx bxl-linkedin"></i></a>
+     <a href="mailto:sreesakthi838@gmail.com">
+<i class='bx bx-envelope'></i>
+</a>
+    </div>
+      <!-- 👇 Replace SreeSakthi_CV.pdf with your actual CV filename -->
+      <a href="Sree_Sakthi_Balaji_Resume_final 2411054. (2).pdf" class="btn" target="_blank">Download CV</a>
+    </div>
+    <div class="home-img">
+      <!-- 👇 Replace profile.jpg with your actual photo filename -->
+      <img src="prof.png" alt="Sree Sakthi B" />
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="about-img">
+      <!-- 👇 Same photo or a different one -->
+      <img src="ghibili.png" alt="About Sree Sakthi B" />
+    </div>
+    <div class="about-content">
+      <h2 class="heading">About <span>Me</span></h2>
+      <h3>AI & Data Science Student!</h3>
+      <p>
+        I am a 2nd-year B.E. Artificial Intelligence and Data Science student at
+        Sri Ramakrishna Engineering College (CGPA: 7.33/10). I am a Snowflake
+        SnowPro Associate certified professional (87.5%) with hands-on experience
+        in Generative AI, LangChain, NLP, Machine Learning, and WebGIS. I have
+        delivered 3 real-world projects and am currently building AutoHire — an
+        agentic NLP-based job locator. I'm actively looking for internship and
+        fresher job opportunities in AI/ML, GenAI, and Data Analytics roles.
+      </p>
+      <a href="#portfolio" class="btn">See My Projects</a>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO ===== -->
+  <section class="portfolio" id="portfolio">
+    <h2 class="heading">Latest <span>Projects</span></h2>
+    <div class="portfolio-container">
+
+      <div class="portfolio-box">
+        <!-- 👇 Replace port1.jpg with a screenshot of your Forest Rights project -->
+        <img src="p1.jpg" alt="Forest Rights Atlas" />
+        <div class="portfolio-layer">
+          <h4>Generative AI Forest Rights Atlas</h4>
+          <p>AI + WebGIS to analyze 500+ forest rights records — ~85% land-use conflict classification accuracy.</p>
+          <a href="#"><i class="bx bx-link-external"></i></a>
+        </div>
+      </div>
+
+      <div class="portfolio-box">
+        <!-- 👇 Replace port2.jpg with a screenshot of AutoHire -->
+        <img src="p2.jpg" alt="AutoHire" />
+        <div class="portfolio-layer">
+          <h4>AutoHire – Agentic AI Job Locator</h4>
+          <p>NLP-based semantic job ranker processing 200+ listings per query, reducing search time by ~65%.</p>
+          <a href="#"><i class="bx bx-link-external"></i></a>
+        </div>
+      </div>
+
+      <div class="portfolio-box">
+        <!-- 👇 Replace port3.jpg with a screenshot of Smart Traffic project -->
+        <img src="p3.png" alt="Smart Traffic Control" />
+        <div class="portfolio-layer">
+          <h4>AI & IoT Smart Traffic Control</h4>
+          <p>Adaptive ML signal control with ~30% reduced wait time and 100% emergency vehicle priority routing.</p>
+          <a href="#"><i class="bx bx-link-external"></i></a>
+        </div>
+      </div>
+
+      <div class="portfolio-box">
+  <img src="p4.png" alt="Portfolio Website" />
+  <div class="portfolio-layer">
+    <h4>Personal Portfolio</h4>
+    <p>
+      A responsive portfolio website showcasing my skills, projects, and achievements.
+    </p>
+    <a href="https://sreessport.netlify.app" target="_blank">
+  <i class="bx bx-link-external"></i>
+</a>
+  </div>
+</div>
+
+<div class="portfolio-box">
+  <img src="p5.png" alt="Grand Collection Website" />
+  <div class="portfolio-layer">
+    <h4>Grand Collection</h4>
+    <p>
+      A modern bridal and ethnic wear collection website designed with an elegant user experience.
+    </p>
+  <a href="https://shaadiwebdiaries.netlify.app" target="_blank">
+  <i class="bx bx-link-external"></i>
+</a>
+</a>
+  </div>
+</div>
+<div class="portfolio-box">
+  <img src="p6.png" alt="Flower Boutique Website" />
+  <div class="portfolio-layer">
+    <h4>Flower Boutique</h4>
+    <p>
+      An elegant floral boutique website showcasing premium flower collections and gifting services.
+    </p>
+    <a href="https://flower-botique.netlify.app" target="_blank">
+      <i class="bx bx-link-external"></i>
+    </a>
+  </div>
+</div>
+      
+
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="thiramai" id="skills">
+    <div class="container">
+      <div class="section-title">
+        <h2>My <span>Skills</span></h2>
+        <p>Technologies and tools I work with</p>
+      </div>
+
+      <div class="skills-container">
+
+        <!-- Frontend -->
+        <div class="skill-category">
+          <h3><i class="fas fa-code"></i> Frontend Development</h3>
+          <div class="skills-grid">
+            <div class="skill-item">
+              <div class="skill-icon"><i class="fab fa-html5"></i></div>
+              <div class="skill-name">HTML</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
+              <div class="skill-name">CSS</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Programming Languages -->
+        <div class="skill-category">
+          <h3><i class="fas fa-laptop-code"></i> Programming Languages</h3>
+          <div class="skills-grid">
+            <div class="skill-item">
+              <div class="skill-icon"><i class="fas fa-c"></i></div>
+              <div class="skill-name">C</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon"><i class="fab fa-python"></i></div>
+              <div class="skill-name">Python</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon"><i class="fas fa-database"></i></div>
+              <div class="skill-name">SQL</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI & ML -->
+        <div class="skill-category">
+          <h3><i class="fas fa-brain"></i> AI & Machine Learning</h3>
+          <div class="skills-grid">
+            <div class="skill-item">
+              <div class="skill-icon"><i class="fas fa-robot"></i></div>
+              <div class="skill-name">Machine Learning</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon"><i class="fas fa-comments"></i></div>
+              <div class="skill-name">NLP</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon"><i class="fas fa-magic"></i></div>
+              <div class="skill-name">Generative AI</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon"><i class="fas fa-link"></i></div>
+              <div class="skill-name">LangChain</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Science -->
+        <div class="skill-category">
+          <h3><i class="fas fa-chart-line"></i> Data Science</h3>
+          <div class="skills-grid">
+            <div class="skill-item">
+              <div class="skill-icon"><i class="fas fa-table"></i></div>
+              <div class="skill-name">Pandas</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon"><i class="fas fa-calculator"></i></div>
+              <div class="skill-name">NumPy</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon"><i class="fas fa-project-diagram"></i></div>
+              <div class="skill-name">Scikit-learn</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon"><i class="fas fa-chart-bar"></i></div>
+              <div class="skill-name">Data Visualization</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cloud & Tools -->
+        <div class="skill-category">
+          <h3><i class="fas fa-tools"></i> Tools & Cloud</h3>
+          <div class="skills-grid">
+            <div class="skill-item">
+              <div class="skill-icon"><i class="fas fa-snowflake"></i></div>
+              <div class="skill-name">Snowflake</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon"><i class="fas fa-leaf"></i></div>
+              <div class="skill-name">MongoDB</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon"><i class="fab fa-github"></i></div>
+              <div class="skill-name">GitHub</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-icon"><i class="fas fa-map"></i></div>
+              <div class="skill-name">WebGIS</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <h2 class="heading">Contact <span>Me!</span></h2>
+    <form id="whatsappForm">
+      <div class="input-box">
+        <input type="text" id="name" placeholder="Full Name" required />
+        <input type="email" id="email" placeholder="Email Address" required />
+      </div>
+      <div class="input-box">
+        <input type="tel" id="phone" pattern="[0-9]{10}" placeholder="Mobile Number" required />
+        <input type="text" id="subject" placeholder="Email Subject" required />
+      </div>
+      <label>
+        <h1>Your message:</h1>
+        <textarea id="message" placeholder="Type your message..." required></textarea>
+      </label>
+      <input type="submit" value="Send Message via WhatsApp" class="btn" />
+    </form>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-text">
+     <p>© 2026 Sree Sakthi B | AI/ML & GenAI Developer</p>
+    </div>
+    <div class="footer-iconTap">
+      <a href="#home"><i class="bx bx-up-arrow-alt"></i></a>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+  <script>
+    // ---- Mobile menu toggle ----
+    const menuIcon = document.querySelector('#menu-icon');
+    const navbar = document.querySelector('.navbar');
+    menuIcon.onclick = () => { menuIcon.classList.toggle('bx-x'); navbar.classList.toggle('active'); };
+
+    // ---- Sticky header active link ----
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('header nav a');
+    window.onscroll = () => {
+      sections.forEach(sec => {
+        let top = window.scrollY; let offset = sec.offsetTop - 150;
+        let height = sec.offsetHeight; let id = sec.getAttribute('id');
+        if (top >= offset && top < offset + height) {
+          navLinks.forEach(link => { link.classList.remove('active'); });
+          document.querySelector('header nav a[href*=' + id + ']').classList.add('active');
+        }
+      });
+      menuIcon.classList.remove('bx-x'); navbar.classList.remove('active');
+    };
+
+    // ---- Typed.js ----
+    const typed = new Typed('.multiple-text', {
+      strings: ['AI/ML Engineer', 'Data Analyst', 'GenAI Developer', 'NLP Developer'],
+      typeSpeed: 70,
+      backSpeed: 70,
+      backDelay: 1000,
+      loop: true
+    });
+
+    // ---- ScrollReveal ----
+    ScrollReveal({ reset: true, distance: '80px', duration: 2000, delay: 200 });
+    ScrollReveal().reveal('.home-content, .heading', { origin: 'top' });
+    ScrollReveal().reveal('.home-img, .about-img', { origin: 'left' });
+    ScrollReveal().reveal('.about-content, .contact form', { origin: 'right' });
+    ScrollReveal().reveal('.portfolio-box, .skill-category', { origin: 'bottom' });
+
+    // ---- WhatsApp Contact Form ----
+    document.getElementById("whatsappForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let phone = document.getElementById("phone").value;
+      let subject = document.getElementById("subject").value;
+      let message = document.getElementById("message").value;
+      let whatsappNumber = "918300317040";
+      let url = "https://wa.me/" + whatsappNumber +
+        "?text=Name: " + name + "%0aEmail: " + email +
+        "%0aPhone: " + phone + "%0aSubject: " + subject +
+        "%0aMessage: " + message;
+      window.open(url, "_blank").focus();
+    });
+  </script>
+</body>
+</html>
